@@ -1,0 +1,18 @@
+; This example demonstrates a use-after-free in the Windows condition variable
+; implementation (lwt_unix_condition_broadcast).
+;
+; To build (after `opam install lwt` or from within the Lwt source tree):
+;   ocamlfind ocamlopt -package lwt.unix -linkpkg \
+;     -ccopt "-I src/unix -I _build/default/src/unix" \
+;     -cclib trigger_broadcast_stubs.c \
+;     trigger_broadcast_uaf.ml -o trigger_broadcast_uaf.exe
+;
+; Or uncomment below and remove "examples" from data_only_dirs in the root dune:
+;
+; (executable
+;  (name trigger_broadcast_uaf)
+;  (libraries lwt lwt.unix)
+;  (c_names trigger_broadcast_stubs)
+;  (c_flags (:standard -I %{project_root}/src/unix
+;                      -I %{project_root}/_build/default/src/unix)))
+
