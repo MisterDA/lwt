@@ -165,7 +165,11 @@ sig
   val add_link_flags : string list -> unit
 end =
 struct
-  let c_flags = ref ["-Wall"]
+  let c_flags = ref ["-Wall"; "-Wextra"; "-std=gnu11"; "-Wno-unused-parameter";
+    "-Wint-conversion"; "-Wstrict-prototypes";
+    "-Wold-style-definition"; "-Wundef"; "-Wimplicit-fallthrough=5"; "-Wformat-signedness"; "-Wold-style-declaration"; "-Wwrite-strings";
+    (* "-Werror" *)
+  ]
   let link_flags = ref []
 
   let extend c_flags' link_flags' =
